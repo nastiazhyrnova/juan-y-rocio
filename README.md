@@ -6,6 +6,7 @@ Wedding landing page: React, TypeScript and Vite.
 npm install
 npm run dev      # local preview
 npm run build    # production files in dist/
+npm run deploy   # publish to GitHub Pages
 ```
 
 - `src/content.ts`: all names, times, links and the bus timetable
@@ -13,4 +14,6 @@ npm run build    # production files in dist/
 - `src/App.css`: layout and styling
 - `src/assets/`: pictures and the four corner images
 
-Before publishing, set the full address of `og.jpg` in `index.html`.
+Live site: https://nastiazhyrnova.github.io/juan-y-rocio/
+
+If the address changes, update the `og:` links in `index.html`.
