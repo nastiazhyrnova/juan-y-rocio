@@ -59,7 +59,7 @@ function App() {
           <h1>{names}</h1>
           <img className="rings" src={anillos} width="420" height="270" alt="" />
           <time dateTime={isoDate}>
-            {weekday}
+            {weekday}{' '}
             <br />
             {date}
           </time>
