@@ -1,0 +1,344 @@
+/* Botanical corners: each one is pinned to its own corner of the screen */
+.corner {
+  /* Capped by width and height, so opposite corners never meet */
+  --size: min(38vw, 32vh, 400px);
+  position: fixed;
+  z-index: 1;
+  width: var(--size);
+  pointer-events: none;
+}
+
+.corner--top-left {
+  top: 0;
+  left: 0;
+}
+
+.corner--top-right {
+  top: 0;
+  right: 0;
+}
+
+.corner--bottom-left {
+  bottom: 0;
+  left: 0;
+}
+
+.corner--bottom-right {
+  right: 0;
+  bottom: 0;
+}
+
+@media (min-width: 900px) {
+  .corner {
+    --size: min(21vw, 34vh, 320px);
+  }
+}
+
+/* Pictures sit under the corners; text sits above them */
+.hero,
+.venue__text,
+.directions,
+.buses {
+  position: relative;
+  z-index: 2;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h2 {
+  font: 600 clamp(1.9rem, 8vw, 2.6rem) / 1.15 var(--title);
+  text-wrap: balance;
+}
+
+/* Hero: the garden fades into the paper, with the names below */
+.hero-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58vh;
+  height: 58svh;
+  object-fit: cover;
+  object-position: 30% 50%;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(0.5rem, 2vh, 1.25rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  /* Bottom space keeps the date clear of the lower corners */
+  padding: 1rem 1rem min(32vw, 17vh);
+  text-align: center;
+}
+
+.hero h1 {
+  font: 600 clamp(3.2rem, min(17.5vw, 17vh), 8rem) / 1 var(--title);
+  white-space: nowrap;
+}
+
+.rings {
+  width: clamp(84px, 24vw, 130px);
+  margin-top: 0.6rem;
+}
+
+.hero time {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Church and venue */
+.venues {
+  display: grid;
+  gap: 4rem;
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.venue {
+  display: grid;
+  gap: 1.75rem;
+  justify-items: center;
+  text-align: center;
+}
+
+/* Soft painted edges are part of the image itself */
+.venue img {
+  width: min(100%, 420px);
+}
+
+.venue__text {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: center;
+}
+
+.venue__time {
+  font: 400 clamp(2.75rem, 13vw, 3.75rem) / 1 var(--body);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration-color: var(--sage-deep);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+/* RSVP */
+.rsvp {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1.25rem;
+  justify-items: center;
+  width: calc(100% - 2rem);
+  max-width: 440px;
+  margin: 0 auto 4rem;
+  padding: 2.5rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--paper-light);
+  text-align: center;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.1rem;
+  padding: 0.5rem 1.6rem;
+  border-radius: 0.8rem;
+  background: var(--sage);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+/* Directions: stops along a dotted route */
+.directions {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 4rem;
+  text-align: center;
+}
+
+.route {
+  position: relative;
+  margin-top: 1.5rem;
+}
+
+.route > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--sage-deep);
+  stroke-dasharray: 0.1 10;
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.stop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 7rem;
+  text-align: left;
+}
+
+.stop::after {
+  position: absolute;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 4px solid var(--paper);
+  border-radius: 50%;
+  outline: 2px solid var(--olive);
+  background: var(--olive);
+  content: '';
+}
+
+/* Stops sit on the outer curves of the route, with labels facing inwards */
+.stop:nth-child(odd) {
+  margin-left: 28%;
+  padding-left: 1.6rem;
+}
+
+.stop:nth-child(odd)::after {
+  left: -0.55rem;
+}
+
+.stop:nth-child(even) {
+  justify-content: flex-end;
+  margin-right: 28%;
+  padding-right: 1.6rem;
+  text-align: right;
+}
+
+.stop:nth-child(even)::after {
+  right: -0.55rem;
+}
+
+.stop a {
+  display: grid;
+  padding: 0.4rem 0;
+  text-decoration: none;
+}
+
+.stop strong {
+  font: 600 clamp(1.35rem, 6.2vw, 1.65rem) / 1.2 var(--title);
+}
+
+.stop a span {
+  text-decoration: underline;
+  text-decoration-color: var(--sage-deep);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+/* Buses */
+.buses {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  width: calc(100% - 2rem);
+  max-width: 440px;
+  /* Bottom space keeps the panel clear of the lower corners */
+  margin: 0 auto min(36vw, 32vh, 330px);
+  padding: 2rem 1.25rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--sage-pale);
+  text-align: center;
+}
+
+.buses ul {
+  width: 100%;
+}
+
+.bus {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  align-items: center;
+  padding: 0.8rem 0;
+  text-align: left;
+}
+
+.bus + .bus {
+  border-top: 1px solid var(--sage-deep);
+}
+
+.bus time {
+  font: 600 1.25rem/1 var(--body);
+}
+
+.bus p {
+  line-height: 1.35;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: var(--sage-deep);
+  }
+
+  .text-link:hover,
+  .stop a:hover span {
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (min-width: 760px) {
+  .venues {
+    gap: 5rem;
+  }
+
+  .venue {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .venue:nth-child(even) img {
+    order: 1;
+  }
+}
+
+/* Phones held sideways */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero {
+    gap: 0.25rem;
+    padding-bottom: 1rem;
+  }
+
+  .rings {
+    width: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero > * {
+    animation: appear 1.2s ease-out both;
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}

@@ -1,0 +1,48 @@
+:root {
+  /* Pastel palette derived from the paper background */
+  --paper: #f7f3e6;
+  --paper-light: #fcfaf3;
+  --sage-pale: #e3e5d0;
+  --sage: #cbd1b3;
+  --sage-deep: #a9b189;
+  --olive: #677140;
+  --ink: #1f211a;
+
+  --title: 'Cormorant Garamond', Georgia, serif;
+  --body: 'Figtree', system-ui, sans-serif;
+
+  color-scheme: only light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--olive);
+  outline-offset: 4px;
+}
