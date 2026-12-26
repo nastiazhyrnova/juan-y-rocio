@@ -119,16 +119,20 @@ h2 {
   width: 100%;
   min-height: 0;
   object-fit: cover;
-  object-position: 50% 35%;
+  /* From just above the heads down to the ring on the hand */
+  object-position: 50% 66%;
+  /* The names start on the faded lower edge */
+  margin-bottom: -2.25rem;
   /* The top corners fade out around the flowers behind the picture */
   --corner: min(38vw, 32vh);
   --fade: calc(var(--corner) * 1.1) calc(var(--corner) * 0.9);
+  --fade-down: linear-gradient(#000 88%, transparent);
   -webkit-mask-image:
-    linear-gradient(#000 78%, transparent),
+    var(--fade-down),
     radial-gradient(var(--fade) at 0 0, transparent 45%, #000),
     radial-gradient(var(--fade) at 100% 0, transparent 45%, #000);
   mask-image:
-    linear-gradient(#000 78%, transparent),
+    var(--fade-down),
     radial-gradient(var(--fade) at 0 0, transparent 45%, #000),
     radial-gradient(var(--fade) at 100% 0, transparent 45%, #000);
   -webkit-mask-composite: source-in;
@@ -193,6 +197,56 @@ h2 {
 /* The route is narrower than its section */
 .directions::before {
   inset-inline: 13%;
+}
+
+/* Starts lower, to leave the hands in the picture clear */
+.hero h1::before {
+  top: 50%;
+}
+
+/* Phones: a longer picture, with the text still on the first screen */
+@media (max-width: 599px) and (orientation: portrait) {
+  .hero {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-bottom: min(16vw, 9vh);
+  }
+
+  .hero-photo {
+    flex: 1 0 106vw;
+    /* Always starts a little above the heads. The limit hides most of
+       the plate */
+    max-height: 119vw;
+    object-position: 50% -22vw;
+  }
+
+  /* Taller screens: the extra height goes between the lines of text */
+  .rings,
+  .hero time {
+    margin-top: auto;
+  }
+
+  .city {
+    margin-bottom: auto;
+  }
+}
+
+/* Short phones, like the iPhone SE */
+@media (min-width: 360px) and (max-width: 599px) and (max-height: 600px) and (orientation: portrait) {
+  .hero {
+    gap: 0.35rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .hero-photo {
+    flex-basis: 92vw;
+    object-position: 50% -32vw;
+  }
+
+  .hero .rings {
+    width: 68px;
+  }
 }
 
 /* Separators between sections */
@@ -439,14 +493,20 @@ h2 {
 }
 
 @media (min-width: 600px) {
-  /* Portrait picture: centered with soft sides instead of stretched */
+  .hero {
+    padding-bottom: 12vh;
+  }
+
+  /* Portrait picture: centered with soft sides instead of stretched. If it
+     gets wider, the ring no longer fits */
   .hero-photo {
     width: min(100%, 62vh);
+    object-position: 50% 60%;
     -webkit-mask-image:
-      linear-gradient(#000 78%, transparent),
+      var(--fade-down),
       linear-gradient(to right, transparent, #000 16% 84%, transparent);
     mask-image:
-      linear-gradient(#000 78%, transparent),
+      var(--fade-down),
       linear-gradient(to right, transparent, #000 16% 84%, transparent);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
@@ -471,6 +531,11 @@ h2 {
     padding-bottom: 1rem;
   }
 
+  .hero-photo {
+    width: 48vh;
+    margin-bottom: -1.5rem;
+  }
+
   .rings {
     width: 80px;
   }
@@ -484,7 +549,8 @@ h2 {
   }
 
   .hero-photo {
-    width: min(62vw, 92vh);
+    width: min(62vw, 76vh);
+    margin-bottom: -3rem;
   }
 
   .hero h1 {
