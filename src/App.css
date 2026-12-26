@@ -1,15 +1,31 @@
-/* Botanical corners: each one is pinned to its own corner of the screen,
-   behind all the content */
+/* Botanical corners: each one stays in its own corner of the screen, behind
+   all the content. They are sticky page content instead of position: fixed,
+   because iOS Safari keeps fixed elements above its bottom address bar. */
+#root {
+  /* flow-root keeps the last section's margin inside the page */
+  display: flow-root;
+  position: relative;
+}
+
 .corners {
-  position: fixed;
+  position: absolute;
   z-index: 0;
+  inset: 0;
+  pointer-events: none;
+}
+
+.corners__screen {
+  position: sticky;
   top: 0;
-  right: 0;
-  left: 0;
-  /* Full screen height, including the area behind the iPhone address bar */
   height: 100vh;
   height: 100lvh;
-  pointer-events: none;
+}
+
+/* iPhone and iPad only: reach the edge of the screen, behind the address bar */
+@supports (-webkit-touch-callout: none) {
+  .corners__screen {
+    height: calc(100lvh + 3rem);
+  }
 }
 
 .corner {

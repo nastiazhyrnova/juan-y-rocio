@@ -48,9 +48,11 @@ function App() {
   return (
     <>
       <div className="corners" aria-hidden="true">
-        {corners.map(({ id, src }) => (
-          <img key={id} className={`corner corner--${id}`} src={src} alt="" />
-        ))}
+        <div className="corners__screen">
+          {corners.map(({ id, src }) => (
+            <img key={id} className={`corner corner--${id}`} src={src} alt="" />
+          ))}
+        </div>
       </div>
 
       <main>
