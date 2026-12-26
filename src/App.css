@@ -167,7 +167,6 @@ h2 {
 .hero h1,
 .venue__text,
 .directions,
-.rsvp,
 .buses,
 .hotels,
 .separator {
@@ -178,7 +177,6 @@ h2 {
 .hero h1::before,
 .venue__text::before,
 .directions::before,
-.rsvp::before,
 .buses::before,
 .hotels::before,
 .separator::before {
@@ -269,24 +267,30 @@ h2 {
   text-underline-offset: 0.35em;
 }
 
-/* RSVP */
+/* RSVP: the page's call to action, on its own sage card */
 .rsvp {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.5rem;
   justify-items: center;
-  width: fit-content;
-  max-width: calc(100% - 3rem);
+  width: calc(100% - 2rem);
+  max-width: 480px;
   margin: 0 auto;
+  padding: 2.75rem 1.25rem;
+  border-radius: 1.5rem;
+  background: var(--sage-pale);
   text-align: center;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
-  min-height: 3.1rem;
-  padding: 0.5rem 1.6rem;
-  border-radius: 0.8rem;
-  background: var(--sage);
+  min-height: 3.6rem;
+  padding: 0.6rem 2.2rem;
+  border-radius: 999px;
+  background: var(--olive);
+  box-shadow: 0 0.5rem 1.25rem rgb(103 113 64 / 0.3);
+  color: #fff;
+  font-size: 1.2rem;
   font-weight: 600;
   text-decoration: none;
   transition: background-color 0.2s;
@@ -425,7 +429,7 @@ h2 {
 
 @media (hover: hover) {
   .button:hover {
-    background: var(--sage-deep);
+    background: var(--olive-deep);
   }
 
   .text-link:hover,
