@@ -89,7 +89,7 @@ function App() {
           <h2>{directions.title}</h2>
           <div className="route">
             <svg viewBox="0 0 400 408" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M112 68C112 172 288 112 288 204S112 236 112 340" />
+              <path d="M56 68C56 172 344 100 344 204S56 236 56 340" />
             </svg>
             <ul>
               {directions.stops.map(({ id, label, map }) => (

@@ -235,7 +235,7 @@ h2 {
 
 /* Stops sit on the outer curves of the route, with labels facing inwards */
 .stop:nth-child(odd) {
-  margin-left: 28%;
+  margin-left: 14%;
   padding-left: 1.6rem;
 }
 
@@ -245,7 +245,7 @@ h2 {
 
 .stop:nth-child(even) {
   justify-content: flex-end;
-  margin-right: 28%;
+  margin-right: 14%;
   padding-right: 1.6rem;
   text-align: right;
 }
@@ -262,7 +262,7 @@ h2 {
 
 .stop strong {
   text-wrap: balance;
-  font: 600 clamp(1.35rem, 6.2vw, 1.65rem) / 1.2 var(--title);
+  font: 600 clamp(1.15rem, 6vw, 1.65rem) / 1.2 var(--title);
 }
 
 .stop a span {
