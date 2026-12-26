@@ -19,8 +19,8 @@ export const wedding = {
   weekday: 'Sábado',
   date: '12 febrero 2028',
   isoDate: '2028-02-12',
-  ceremony: { time: '12:30', place: 'Parroquia de la Trinidad', map: MAPS.parroquia },
-  celebration: { time: '14:30', place: 'Hacienda Vallehermoso', map: MAPS.hacienda },
+  ceremony: { time: '12:30', place: 'Parroquia de la Trinidad' },
+  celebration: { time: '14:30', place: 'Hacienda Vallehermoso' },
   form: {
     title: 'Confirma tu asistencia',
     button: 'Ir al formulario',
@@ -29,9 +29,9 @@ export const wedding = {
   directions: {
     title: 'Direcciones',
     stops: [
-      { id: 'trinidad', label: 'Trinidad', map: MAPS.parroquia },
+      { id: 'trinidad', label: 'Parroquia de la Trinidad', map: MAPS.parroquia },
       { id: 'autobus', label: 'Autobús', map: MAPS.autobus },
-      { id: 'vallehermoso', label: 'Vallehermoso', map: MAPS.hacienda },
+      { id: 'vallehermoso', label: 'Hacienda Vallehermoso', map: MAPS.hacienda },
     ],
   },
   bus: { title: 'Autobuses', pending: 'Horario próximamente', map: MAPS.autobus, buses },

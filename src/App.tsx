@@ -46,15 +46,12 @@ function App() {
         </header>
 
         <div className="venues">
-          {venues.map(({ place, time, map, image }) => (
+          {venues.map(({ place, time, image }) => (
             <section key={place} className="venue">
               <img src={image} width="1080" height="1440" loading="lazy" alt="" />
               <div className="venue__text">
                 <p className="venue__time">{time}</p>
                 <h2>{place}</h2>
-                <a className="text-link" href={map} {...external}>
-                  Ver en el mapa
-                </a>
               </div>
             </section>
           ))}
@@ -70,8 +67,8 @@ function App() {
         <section className="directions">
           <h2>{directions.title}</h2>
           <div className="route">
-            <svg viewBox="0 0 400 336" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M112 56C112 124 288 100 288 168S112 212 112 280" />
+            <svg viewBox="0 0 400 408" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M112 68C112 172 288 112 288 204S112 236 112 340" />
             </svg>
             <ul>
               {directions.stops.map(({ id, label, map }) => (

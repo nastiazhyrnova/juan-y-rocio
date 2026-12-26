@@ -200,7 +200,7 @@ h2 {
   position: relative;
   display: flex;
   align-items: center;
-  height: 7rem;
+  height: 8.5rem;
   text-align: left;
 }
 
@@ -243,6 +243,7 @@ h2 {
 }
 
 .stop strong {
+  text-wrap: balance;
   font: 600 clamp(1.35rem, 6.2vw, 1.65rem) / 1.2 var(--title);
 }
 
