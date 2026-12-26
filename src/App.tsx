@@ -10,12 +10,16 @@ import pareja from './assets/pareja.webp'
 import { wedding } from './content'
 import './App.css'
 
-const corners = [
-  { id: 'top-left', src: cornerTopLeft },
-  { id: 'top-right', src: cornerTopRight },
-  { id: 'bottom-left', src: cornerBottomLeft },
-  { id: 'bottom-right', src: cornerBottomRight },
-]
+const corners = {
+  top: [
+    { id: 'top-left', src: cornerTopLeft },
+    { id: 'top-right', src: cornerTopRight },
+  ],
+  bottom: [
+    { id: 'bottom-left', src: cornerBottomLeft },
+    { id: 'bottom-right', src: cornerBottomRight },
+  ],
+}
 
 const external = { target: '_blank', rel: 'noopener noreferrer' }
 
@@ -48,11 +52,13 @@ function App() {
   return (
     <>
       <div className="corners" aria-hidden="true">
-        <div className="corners__screen">
-          {corners.map(({ id, src }) => (
-            <img key={id} className={`corner corner--${id}`} src={src} alt="" />
-          ))}
-        </div>
+        {Object.entries(corners).map(([edge, images]) => (
+          <div key={edge} className={`corners__${edge}`}>
+            {images.map(({ id, src }) => (
+              <img key={id} className={`corner corner--${id}`} src={src} alt="" />
+            ))}
+          </div>
+        ))}
       </div>
 
       <main>

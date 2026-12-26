@@ -1,6 +1,5 @@
 /* Botanical corners: each one stays in its own corner of the screen, behind
-   all the content. They are sticky page content instead of position: fixed,
-   because iOS Safari keeps fixed elements above its bottom address bar. */
+   all the content */
 #root {
   /* flow-root keeps the last section's margin inside the page */
   display: flow-root;
@@ -14,18 +13,15 @@
   pointer-events: none;
 }
 
-.corners__screen {
+.corners__top {
   position: sticky;
   top: 0;
-  height: 100vh;
-  height: 100lvh;
 }
 
-/* iPhone and iPad only: reach the edge of the screen, behind the address bar */
-@supports (-webkit-touch-callout: none) {
-  .corners__screen {
-    height: calc(100lvh + 3rem);
-  }
+.corners__bottom {
+  position: sticky;
+  top: 100vh;
+  top: 100lvh;
 }
 
 .corner {
@@ -58,6 +54,39 @@ main {
 .corner--bottom-right {
   right: 0;
   bottom: 0;
+}
+
+/* iPhone and iPad: Safari hides fixed and sticky elements behind its bottom
+   bar, but not normal content. So there the bottom corners are normal content
+   that the browser moves along with the scroll. */
+@supports (-webkit-touch-callout: none) and (animation-timeline: scroll()) {
+  .corners {
+    /* The moving layer must not make the page longer */
+    overflow: clip;
+  }
+
+  .corners__bottom {
+    /* Screen height, including the area behind the address bar */
+    --screen: calc(100lvh + 3rem);
+    position: absolute;
+    inset: 0;
+    animation: follow-scroll linear both;
+    animation-timeline: scroll(root);
+    /* Stops when the corners reach the end of the page */
+    animation-range: 0 calc(100% - (var(--screen) - 100dvh));
+  }
+
+  .corners__bottom .corner {
+    top: var(--screen);
+    bottom: auto;
+    transform: translateY(-100%);
+  }
+
+  @keyframes follow-scroll {
+    to {
+      transform: translateY(calc(100% - var(--screen)));
+    }
+  }
 }
 
 @media (min-width: 900px) {
