@@ -16,4 +16,4 @@ npm run deploy   # publish to GitHub Pages
 
 Live site: https://nastiazhyrnova.github.io/juan-y-rocio/
 
-If the address changes, update the `og:` links in `index.html`.
+The link preview address is set in `vite.config.ts`; on Vercel it is filled in automatically.
