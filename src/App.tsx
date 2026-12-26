@@ -10,6 +10,9 @@ import pareja from './assets/pareja.webp'
 import { wedding } from './content'
 import './App.css'
 
+/* Same engine as Safari, but with a different bottom bar */
+const isChromeOnIphone = /CriOS/.test(navigator.userAgent)
+
 const corners = {
   top: [
     { id: 'top-left', src: cornerTopLeft },
@@ -51,7 +54,7 @@ function App() {
 
   return (
     <>
-      <div className="corners" aria-hidden="true">
+      <div className={isChromeOnIphone ? 'corners corners--visible-screen' : 'corners'} aria-hidden="true">
         {Object.entries(corners).map(([edge, images]) => (
           <div key={edge} className={`corners__${edge}`}>
             {images.map(({ id, src }) => (
