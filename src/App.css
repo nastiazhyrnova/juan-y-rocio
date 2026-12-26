@@ -102,16 +102,34 @@ h2 {
   font-weight: 600;
 }
 
-/* Church and venue */
-.venues {
-  display: grid;
-  gap: 4rem;
-  max-width: 840px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem 4rem;
+/* Separators between sections */
+.separator {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 230px;
+  margin: 3.25rem auto;
 }
 
+.separator__line {
+  fill: none;
+  stroke: var(--sage-deep);
+  stroke-width: 1.2;
+}
+
+.separator__leaf {
+  fill: var(--sage-deep);
+}
+
+.separator__berry {
+  fill: #dcbb78;
+}
+
+/* Church and venue */
 .venue {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
   display: grid;
   gap: 1.75rem;
   justify-items: center;
@@ -130,7 +148,7 @@ h2 {
 }
 
 .venue__time {
-  font: 400 clamp(2.75rem, 13vw, 3.75rem) / 1 var(--body);
+  font: 500 clamp(3rem, 14vw, 4.25rem) / 1 var(--numbers);
 }
 
 .text-link {
@@ -152,7 +170,7 @@ h2 {
   justify-items: center;
   width: calc(100% - 2rem);
   max-width: 440px;
-  margin: 0 auto 4rem;
+  margin: 0 auto;
   padding: 2.5rem 1.25rem;
   border-radius: 1.25rem;
   background: var(--paper-light);
@@ -175,7 +193,7 @@ h2 {
 .directions {
   max-width: 440px;
   margin: 0 auto;
-  padding: 1rem 1.25rem 4rem;
+  padding: 0 1.25rem;
   text-align: center;
 }
 
@@ -286,7 +304,7 @@ h2 {
 }
 
 .bus time {
-  font: 600 1.25rem/1 var(--body);
+  font: 500 1.5rem/1 var(--numbers);
 }
 
 .bus p {
@@ -305,16 +323,12 @@ h2 {
 }
 
 @media (min-width: 760px) {
-  .venues {
-    gap: 5rem;
-  }
-
   .venue {
     grid-template-columns: 1fr 1fr;
     align-items: center;
   }
 
-  .venue:nth-child(even) img {
+  .venue:nth-of-type(even) img {
     order: 1;
   }
 }

@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import anillos from './assets/anillos.webp'
 import cornerBottomLeft from './assets/corner-bottom-left.webp'
 import cornerBottomRight from './assets/corner-bottom-right.webp'
@@ -17,6 +18,23 @@ const corners = [
 ]
 
 const external = { target: '_blank', rel: 'noopener noreferrer' }
+
+/** Olive sprig between two fine lines */
+function Separator() {
+  return (
+    <svg className="separator" viewBox="0 0 260 36" aria-hidden="true">
+      <path className="separator__line" d="M4 18H82M178 18H256M94 18Q130 22 166 18" />
+      <path
+        className="separator__leaf"
+        d="M94 18C102 11 112 12 118 19C109 24 100 23 94 18ZM166 18C158 11 148 12 142 19C151 24 160 23 166 18ZM121 18C111 15 108 8 109 2C118 4 123 10 121 18ZM139 18C149 15 152 8 151 2C142 4 137 10 139 18ZM123 21C117 23 112 28 112 33C120 33 125 28 123 21ZM137 21C143 23 148 28 148 33C140 33 135 28 137 21Z"
+      />
+      <circle className="separator__berry" cx="130" cy="19" r="4" />
+      <circle className="separator__berry" cx="130" cy="8" r="2.6" />
+      <circle className="separator__berry" cx="82" cy="18" r="1.8" />
+      <circle className="separator__berry" cx="178" cy="18" r="1.8" />
+    </svg>
+  )
+}
 
 function App() {
   const { names, weekday, date, isoDate, ceremony, celebration, form, directions, bus } = wedding
@@ -45,18 +63,20 @@ function App() {
           </time>
         </header>
 
-        <div className="venues">
-          {venues.map(({ place, time, image }) => (
-            <section key={place} className="venue">
+        {venues.map(({ place, time, image }) => (
+          <Fragment key={place}>
+            <Separator />
+            <section className="venue">
               <img src={image} width="1080" height="1440" loading="lazy" alt="" />
               <div className="venue__text">
                 <p className="venue__time">{time}</p>
                 <h2>{place}</h2>
               </div>
             </section>
-          ))}
-        </div>
+          </Fragment>
+        ))}
 
+        <Separator />
         <section className="rsvp">
           <h2>{form.title}</h2>
           <a className="button" href={form.url} {...external}>
@@ -64,6 +84,7 @@ function App() {
           </a>
         </section>
 
+        <Separator />
         <section className="directions">
           <h2>{directions.title}</h2>
           <div className="route">
@@ -83,6 +104,7 @@ function App() {
           </div>
         </section>
 
+        <Separator />
         <section className="buses">
           <h2>{bus.title}</h2>
           {bus.buses.length > 0 ? (
