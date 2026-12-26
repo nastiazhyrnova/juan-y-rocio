@@ -6,7 +6,7 @@ import cornerTopLeft from './assets/corner-top-left.webp'
 import cornerTopRight from './assets/corner-top-right.webp'
 import hacienda from './assets/hacienda.webp'
 import iglesia from './assets/iglesia.webp'
-import jardin from './assets/jardin.webp'
+import pareja from './assets/pareja.webp'
 import { wedding } from './content'
 import './App.css'
 
@@ -22,22 +22,24 @@ const external = { target: '_blank', rel: 'noopener noreferrer' }
 /** Olive sprig between two fine lines */
 function Separator() {
   return (
-    <svg className="separator" viewBox="0 0 260 36" aria-hidden="true">
-      <path className="separator__line" d="M4 18H82M178 18H256M94 18Q130 22 166 18" />
-      <path
-        className="separator__leaf"
-        d="M94 18C102 11 112 12 118 19C109 24 100 23 94 18ZM166 18C158 11 148 12 142 19C151 24 160 23 166 18ZM121 18C111 15 108 8 109 2C118 4 123 10 121 18ZM139 18C149 15 152 8 151 2C142 4 137 10 139 18ZM123 21C117 23 112 28 112 33C120 33 125 28 123 21ZM137 21C143 23 148 28 148 33C140 33 135 28 137 21Z"
-      />
-      <circle className="separator__berry" cx="130" cy="19" r="4" />
-      <circle className="separator__berry" cx="130" cy="8" r="2.6" />
-      <circle className="separator__berry" cx="82" cy="18" r="1.8" />
-      <circle className="separator__berry" cx="178" cy="18" r="1.8" />
-    </svg>
+    <div className="separator" aria-hidden="true">
+      <svg viewBox="0 0 260 36">
+        <path className="separator__line" d="M4 18H82M178 18H256M94 18Q130 22 166 18" />
+        <path
+          className="separator__leaf"
+          d="M94 18C102 11 112 12 118 19C109 24 100 23 94 18ZM166 18C158 11 148 12 142 19C151 24 160 23 166 18ZM121 18C111 15 108 8 109 2C118 4 123 10 121 18ZM139 18C149 15 152 8 151 2C142 4 137 10 139 18ZM123 21C117 23 112 28 112 33C120 33 125 28 123 21ZM137 21C143 23 148 28 148 33C140 33 135 28 137 21Z"
+        />
+        <circle className="separator__berry" cx="130" cy="19" r="4" />
+        <circle className="separator__berry" cx="130" cy="8" r="2.6" />
+        <circle className="separator__berry" cx="82" cy="18" r="1.8" />
+        <circle className="separator__berry" cx="178" cy="18" r="1.8" />
+      </svg>
+    </div>
   )
 }
 
 function App() {
-  const { names, weekday, date, isoDate, ceremony, celebration, form, directions, bus } = wedding
+  const { names, weekday, date, isoDate, city, ceremony, celebration, form, directions, bus, hotels } = wedding
   const venues = [
     { ...ceremony, image: iglesia },
     { ...celebration, image: hacienda },
@@ -45,15 +47,15 @@ function App() {
 
   return (
     <>
-      <div aria-hidden="true">
+      <div className="corners" aria-hidden="true">
         {corners.map(({ id, src }) => (
           <img key={id} className={`corner corner--${id}`} src={src} alt="" />
         ))}
       </div>
 
       <main>
-        <img className="hero-photo" src={jardin} width="1462" height="1076" alt="" />
         <header className="hero">
+          <img className="hero-photo" src={pareja} width="1024" height="1536" alt="" />
           <h1>{names}</h1>
           <img className="rings" src={anillos} width="420" height="270" alt="" />
           <time dateTime={isoDate}>
@@ -61,6 +63,7 @@ function App() {
             <br />
             {date}
           </time>
+          <p className="city">{city}</p>
         </header>
 
         {venues.map(({ place, time, image }) => (
@@ -75,14 +78,6 @@ function App() {
             </section>
           </Fragment>
         ))}
-
-        <Separator />
-        <section className="rsvp">
-          <h2>{form.title}</h2>
-          <a className="button" href={form.url} {...external}>
-            {form.button}
-          </a>
-        </section>
 
         <Separator />
         <section className="directions">
@@ -102,6 +97,14 @@ function App() {
               ))}
             </ul>
           </div>
+        </section>
+
+        <Separator />
+        <section className="rsvp">
+          <h2>{form.title}</h2>
+          <a className="button" href={form.url} {...external}>
+            {form.button}
+          </a>
         </section>
 
         <Separator />
@@ -125,6 +128,24 @@ function App() {
           <a className="text-link" href={bus.map} {...external}>
             Ver la parada
           </a>
+        </section>
+
+        <Separator />
+        <section className="hotels">
+          <h2>{hotels.title}</h2>
+          {hotels.list.length > 0 ? (
+            <ul>
+              {hotels.list.map(({ name, url }) => (
+                <li key={url}>
+                  <a className="text-link" href={url} {...external}>
+                    {name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>{hotels.pending}</p>
+          )}
         </section>
       </main>
     </>

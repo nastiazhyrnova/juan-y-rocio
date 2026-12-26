@@ -1,11 +1,27 @@
-/* Botanical corners: each one is pinned to its own corner of the screen */
+/* Botanical corners: each one is pinned to its own corner of the screen,
+   behind all the content */
+.corners {
+  position: fixed;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  left: 0;
+  /* Full screen height, including the area behind the iPhone address bar */
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+}
+
 .corner {
   /* Capped by width and height, so opposite corners never meet */
   --size: min(38vw, 32vh, 400px);
-  position: fixed;
-  z-index: 1;
+  position: absolute;
   width: var(--size);
-  pointer-events: none;
+}
+
+main {
+  position: relative;
+  z-index: 1;
 }
 
 .corner--top-left {
@@ -34,15 +50,6 @@
   }
 }
 
-/* Pictures sit under the corners; text sits above them */
-.hero,
-.venue__text,
-.directions,
-.buses {
-  position: relative;
-  z-index: 2;
-}
-
 h1,
 h2,
 p,
@@ -60,30 +67,27 @@ h2 {
   text-wrap: balance;
 }
 
-/* Hero: the garden fades into the paper, with the names below */
+/* Hero: the couple's picture fades into the paper, with the names below */
 .hero-photo {
-  position: absolute;
-  top: 0;
-  left: 0;
+  /* Takes the space left above the names, so they never cover the picture */
+  flex: 1 1 0;
   width: 100%;
-  height: 58vh;
-  height: 58svh;
+  min-height: 0;
   object-fit: cover;
-  object-position: 30% 50%;
-  -webkit-mask-image: linear-gradient(#000 55%, transparent);
-  mask-image: linear-gradient(#000 55%, transparent);
+  object-position: 50% 35%;
+  -webkit-mask-image: linear-gradient(#000 78%, transparent);
+  mask-image: linear-gradient(#000 78%, transparent);
 }
 
 .hero {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
   gap: clamp(0.5rem, 2vh, 1.25rem);
-  min-height: 100vh;
-  min-height: 100svh;
+  height: 100vh;
+  height: 100svh;
   /* Bottom space keeps the date clear of the lower corners */
-  padding: 1rem 1rem min(32vw, 17vh);
+  padding: 0 0 min(32vw, 17vh);
   text-align: center;
 }
 
@@ -102,13 +106,56 @@ h2 {
   font-weight: 600;
 }
 
-/* Separators between sections */
+/* Page-colored glow behind the text: it fades out softly, so the leaves
+   stay visible around it and the text stays readable */
+.hero h1,
+.venue__text,
+.directions,
+.rsvp,
+.buses,
+.hotels,
 .separator {
   position: relative;
-  z-index: 2;
-  display: block;
+  isolation: isolate;
+}
+
+.hero h1::before,
+.venue__text::before,
+.directions::before,
+.rsvp::before,
+.buses::before,
+.hotels::before,
+.separator::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 2rem;
+  background: var(--paper);
+  box-shadow: 0 0 1.75rem 1rem var(--paper);
+  opacity: 0.92;
+  content: '';
+}
+
+/* The route is narrower than its section */
+.directions::before {
+  inset-inline: 13%;
+}
+
+/* Separators between sections */
+.separator {
   width: 230px;
   margin: 3.25rem auto;
+}
+
+.separator svg {
+  display: block;
+}
+
+/* Slim, straight glow that blends into the leaves */
+.separator::before {
+  inset: 0.5rem 0.75rem;
+  border-radius: 0;
+  box-shadow: 0 0 1.25rem 0.75rem var(--paper);
 }
 
 .separator__line {
@@ -123,6 +170,11 @@ h2 {
 
 .separator__berry {
   fill: #dcbb78;
+}
+
+.city {
+  margin-top: clamp(-1rem, -1.6vh, -0.4rem);
+  font-size: 1.2rem;
 }
 
 /* Church and venue */
@@ -163,17 +215,12 @@ h2 {
 
 /* RSVP */
 .rsvp {
-  position: relative;
-  z-index: 2;
   display: grid;
   gap: 1.25rem;
   justify-items: center;
-  width: calc(100% - 2rem);
-  max-width: 440px;
+  width: fit-content;
+  max-width: calc(100% - 3rem);
   margin: 0 auto;
-  padding: 2.5rem 1.25rem;
-  border-radius: 1.25rem;
-  background: var(--paper-light);
   text-align: center;
 }
 
@@ -191,15 +238,16 @@ h2 {
 
 /* Directions: stops along a dotted route */
 .directions {
+  width: calc(100% - 2rem);
   max-width: 440px;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 0.25rem;
   text-align: center;
 }
 
 .route {
   position: relative;
-  margin-top: 1.5rem;
+  margin-top: 0.5rem;
 }
 
 .route > svg {
@@ -277,13 +325,21 @@ h2 {
   display: grid;
   gap: 1rem;
   justify-items: center;
-  width: calc(100% - 2rem);
-  max-width: 440px;
-  /* Bottom space keeps the panel clear of the lower corners */
-  margin: 0 auto min(36vw, 32vh, 330px);
-  padding: 2rem 1.25rem 1.25rem;
-  border-radius: 1.25rem;
-  background: var(--sage-pale);
+  width: fit-content;
+  max-width: calc(100% - 3rem);
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Hotels */
+.hotels {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  width: fit-content;
+  max-width: calc(100% - 3rem);
+  /* Bottom space keeps the end of the page clear of the lower corners */
+  margin: 0 auto min(40vw, 36vh, 380px);
   text-align: center;
 }
 
@@ -319,6 +375,21 @@ h2 {
   .text-link:hover,
   .stop a:hover span {
     text-decoration-color: currentColor;
+  }
+}
+
+@media (min-width: 600px) {
+  /* Portrait picture: centered with soft sides instead of stretched */
+  .hero-photo {
+    width: min(100%, 62vh);
+    -webkit-mask-image:
+      linear-gradient(#000 78%, transparent),
+      linear-gradient(to right, transparent, #000 16% 84%, transparent);
+    mask-image:
+      linear-gradient(#000 78%, transparent),
+      linear-gradient(to right, transparent, #000 16% 84%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
   }
 }
 
