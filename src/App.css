@@ -75,8 +75,19 @@ h2 {
   min-height: 0;
   object-fit: cover;
   object-position: 50% 35%;
-  -webkit-mask-image: linear-gradient(#000 78%, transparent);
-  mask-image: linear-gradient(#000 78%, transparent);
+  /* The top corners fade out around the flowers behind the picture */
+  --corner: min(38vw, 32vh);
+  --fade: calc(var(--corner) * 1.1) calc(var(--corner) * 0.9);
+  -webkit-mask-image:
+    linear-gradient(#000 78%, transparent),
+    radial-gradient(var(--fade) at 0 0, transparent 45%, #000),
+    radial-gradient(var(--fade) at 100% 0, transparent 45%, #000);
+  mask-image:
+    linear-gradient(#000 78%, transparent),
+    radial-gradient(var(--fade) at 0 0, transparent 45%, #000),
+    radial-gradient(var(--fade) at 100% 0, transparent 45%, #000);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
 .hero {
