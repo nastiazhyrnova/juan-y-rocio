@@ -69,7 +69,7 @@ function App() {
         <header className="hero">
           <img className="hero-photo" src={pareja} width="1024" height="1536" alt="" />
           <h1>{names}</h1>
-          <img className="rings" src={anillos} width="420" height="270" alt="" />
+          <img className="rings" src={anillos} width="540" height="240" alt="" />
           <time dateTime={isoDate}>
             {weekday} {date}
           </time>
