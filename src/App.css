@@ -187,6 +187,7 @@ h2 {
 /* Page-colored glow behind the text: it fades out softly, so the leaves
    stay visible around it and the text stays readable */
 .hero h1,
+.countdown,
 .venue__text,
 .directions,
 .buses,
@@ -197,6 +198,7 @@ h2 {
 }
 
 .hero h1::before,
+.countdown::before,
 .venue__text::before,
 .directions::before,
 .buses::before,
@@ -228,7 +230,8 @@ h2 {
     height: auto;
     min-height: 100vh;
     min-height: 100svh;
-    padding-bottom: min(16vw, 9vh);
+    gap: clamp(0.4rem, 1.3vh, 0.75rem);
+    padding-bottom: 5vh;
   }
 
   .hero-photo {
@@ -240,12 +243,17 @@ h2 {
   }
 
   /* Taller screens: the extra height goes between the lines of text */
+  .rings {
+    width: 20vw;
+  }
+
   .rings,
-  .hero time {
+  .hero time,
+  .countdown {
     margin-top: auto;
   }
 
-  .city {
+  .hero > :last-child {
     margin-bottom: auto;
   }
 }
@@ -301,6 +309,33 @@ h2 {
 .city {
   margin-top: clamp(-1rem, -1.6vh, -0.4rem);
   font-size: 1.2rem;
+}
+
+/* Above the glow of the countdown */
+.hero time,
+.city {
+  position: relative;
+  z-index: 1;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(3, 3.75rem);
+  line-height: 1.2;
+}
+
+.countdown p {
+  font-size: 0.875rem;
+}
+
+.countdown p + p {
+  border-left: 1px solid var(--sage-deep);
+}
+
+.countdown b {
+  display: block;
+  font: 500 1.75rem / 1 var(--numbers);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 /* Church and venue */
@@ -512,13 +547,13 @@ h2 {
 
 @media (min-width: 600px) {
   .hero {
-    padding-bottom: 12vh;
+    padding-bottom: 8vh;
   }
 
   /* Portrait picture: centered with soft sides instead of stretched. If it
      gets wider, the ring no longer fits */
   .hero-photo {
-    width: min(100%, 62vh);
+    width: min(100%, 60vh);
     object-position: 50% 60%;
     -webkit-mask-image:
       var(--fade-down),
@@ -550,12 +585,12 @@ h2 {
   }
 
   .hero-photo {
-    width: 48vh;
+    width: 43vh;
     margin-bottom: -1.5rem;
   }
 
   .rings {
-    width: 80px;
+    width: 60px;
   }
 }
 
@@ -567,7 +602,7 @@ h2 {
   }
 
   .hero-photo {
-    width: min(62vw, 76vh);
+    width: min(62vw, 72vh);
     margin-bottom: -3rem;
   }
 
@@ -575,12 +610,8 @@ h2 {
     font-size: clamp(4rem, 12vh, 7rem);
   }
 
-  .hero time br {
-    display: none;
-  }
-
   .rings {
-    width: clamp(72px, 11vh, 110px);
+    width: clamp(60px, 8vh, 90px);
   }
 }
 

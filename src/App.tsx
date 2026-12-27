@@ -8,6 +8,7 @@ import hacienda from './assets/hacienda.webp'
 import iglesia from './assets/iglesia.webp'
 import pareja from './assets/pareja.webp'
 import { wedding } from './content'
+import { Countdown } from './Countdown'
 import './App.css'
 
 /* Same engine as Safari, but with a different bottom bar */
@@ -70,11 +71,11 @@ function App() {
           <h1>{names}</h1>
           <img className="rings" src={anillos} width="420" height="270" alt="" />
           <time dateTime={isoDate}>
-            {weekday}{' '}
-            <br />
-            {date}
+            {weekday} {date}
           </time>
           <p className="city">{city}</p>
+          {/* +01:00 is winter time in Spain */}
+          <Countdown to={`${isoDate}T${ceremony.time}:00+01:00`} />
         </header>
 
         {venues.map(({ place, time, image }) => (
