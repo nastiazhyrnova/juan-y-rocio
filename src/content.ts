@@ -39,7 +39,7 @@ export const wedding = {
   directions: {
     title: 'Direcciones',
     stops: [
-      { id: 'trinidad', label: 'Iglesia de San Juan y Todos Los Santos\n(La Trinidad)', map: MAPS.parroquia },
+      { id: 'trinidad', label: 'Iglesia de San Juan y Todos Los Santos (La Trinidad)', map: MAPS.parroquia },
       { id: 'autobus', label: 'Autobús', map: MAPS.autobus },
       { id: 'vallehermoso', label: 'Hacienda Vallehermoso', map: MAPS.hacienda },
     ],
