@@ -128,6 +128,8 @@ ul {
 h2 {
   font: 600 clamp(1.9rem, 8vw, 2.6rem) / 1.15 var(--title);
   text-wrap: balance;
+  /* Keeps the line breaks written in content.ts */
+  white-space: pre-line;
 }
 
 /* Hero: the couple's picture fades into the paper, with the names below */
@@ -414,7 +416,7 @@ h2 {
 
 .route {
   position: relative;
-  margin-top: 0.5rem;
+  margin-top: 2.25rem;
 }
 
 .route > svg {
@@ -475,7 +477,13 @@ h2 {
   text-decoration: none;
 }
 
+/* The church has a three-line name: lifted, so its link clears the route */
+.stop:first-child a {
+  margin-bottom: 3.5rem;
+}
+
 .stop strong {
+  white-space: pre-line;
   text-wrap: balance;
   font: 600 clamp(1.15rem, 6vw, 1.65rem) / 1.2 var(--title);
 }

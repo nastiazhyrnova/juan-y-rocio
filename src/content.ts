@@ -29,7 +29,7 @@ export const wedding = {
   date: '12 febrero 2028',
   isoDate: '2028-02-12',
   city: 'Córdoba',
-  ceremony: { time: '12:30', place: 'Parroquia de la Trinidad' },
+  ceremony: { time: '12:30', place: 'Iglesia de San Juan y Todos Los Santos\n(La Trinidad)' },
   celebration: { time: '14:30', place: 'Hacienda Vallehermoso' },
   form: {
     title: 'Confirma tu asistencia',
@@ -39,7 +39,7 @@ export const wedding = {
   directions: {
     title: 'Direcciones',
     stops: [
-      { id: 'trinidad', label: 'Parroquia de la Trinidad', map: MAPS.parroquia },
+      { id: 'trinidad', label: 'Iglesia de San Juan y Todos Los Santos\n(La Trinidad)', map: MAPS.parroquia },
       { id: 'autobus', label: 'Autobús', map: MAPS.autobus },
       { id: 'vallehermoso', label: 'Hacienda Vallehermoso', map: MAPS.hacienda },
     ],
