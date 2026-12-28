@@ -203,7 +203,6 @@ h2 {
 .venue__text,
 .directions,
 .buses,
-.hotels,
 .separator {
   position: relative;
   isolation: isolate;
@@ -216,7 +215,6 @@ h2 {
 .venue__text::before,
 .directions::before,
 .buses::before,
-.hotels::before,
 .separator::before {
   position: absolute;
   z-index: -1;
@@ -514,17 +512,6 @@ h2 {
 
 /* Buses */
 .buses {
-  display: grid;
-  gap: 1rem;
-  justify-items: center;
-  width: fit-content;
-  max-width: calc(100% - 3rem);
-  margin: 0 auto;
-  text-align: center;
-}
-
-/* Hotels */
-.hotels {
   display: grid;
   gap: 1rem;
   justify-items: center;

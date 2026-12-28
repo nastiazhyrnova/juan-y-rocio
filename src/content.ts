@@ -14,15 +14,6 @@ type Bus = { time: string; from: string; to: string }
  */
 const buses: Bus[] = []
 
-type Hotel = { name: string; url: string }
-
-/**
- * Hoteles recomendados. Mientras la lista esté vacía, la web muestra
- * "Recomendaciones próximamente". Una línea por hotel, por ejemplo:
- *   { name: 'Nombre del hotel', url: 'https://…' },
- */
-const hotels: Hotel[] = []
-
 export const wedding = {
   names: 'Juan y Rocío',
   weekday: 'Sábado',
@@ -45,5 +36,4 @@ export const wedding = {
     ],
   },
   bus: { title: 'Autobuses', pending: 'Horario próximamente', map: MAPS.autobus, buses },
-  hotels: { title: 'Hoteles', pending: 'Recomendaciones próximamente', list: hotels },
 }

@@ -47,7 +47,7 @@ function Separator() {
 }
 
 function App() {
-  const { names, weekday, date, isoDate, city, ceremony, celebration, form, directions, bus, hotels } = wedding
+  const { names, weekday, date, isoDate, city, ceremony, celebration, form, directions, bus } = wedding
   const venues = [
     { ...ceremony, image: iglesia },
     { ...celebration, image: hacienda },
@@ -142,24 +142,6 @@ function App() {
           <a className="text-link" href={bus.map} {...external}>
             Ver la parada
           </a>
-        </section>
-
-        <Separator />
-        <section className="hotels">
-          <h2>{hotels.title}</h2>
-          {hotels.list.length > 0 ? (
-            <ul>
-              {hotels.list.map(({ name, url }) => (
-                <li key={url}>
-                  <a className="text-link" href={url} {...external}>
-                    {name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>{hotels.pending}</p>
-          )}
         </section>
       </main>
     </>
