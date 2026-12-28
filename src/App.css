@@ -176,7 +176,18 @@ h2 {
   white-space: nowrap;
 }
 
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: inherit;
+}
+
+/* Same glow as the text, directly on the picture */
 .rings {
+  background: rgb(247 243 230 / 0.92);
+  border-radius: 2rem;
+  box-shadow: 0 0 1.75rem 1rem rgb(247 243 230 / 0.92);
   width: clamp(110px, 30vw, 180px);
   margin-top: 0.6rem;
 }
@@ -188,8 +199,7 @@ h2 {
 
 /* Page-colored glow behind the text: it fades out softly, so the leaves
    stay visible around it and the text stays readable */
-.hero h1,
-.countdown,
+.hero__text,
 .venue__text,
 .directions,
 .buses,
@@ -200,6 +210,8 @@ h2 {
 }
 
 .hero h1::before,
+.hero time::before,
+.city::before,
 .countdown::before,
 .venue__text::before,
 .directions::before,
@@ -237,14 +249,19 @@ h2 {
   }
 
   .hero-photo {
-    flex: 1 0 106vw;
+    flex: 1000 0 106vw;
     /* Always starts a little above the heads. The limit hides most of
        the plate */
     max-height: 119vw;
     object-position: 50% -22vw;
   }
 
-  /* Taller screens: the extra height goes between the lines of text */
+  /* Taller screens: once the picture is at its limit, the extra height goes
+     between the lines of text */
+  .hero__text {
+    flex: 1 0 auto;
+  }
+
   .rings {
     width: 28vw;
   }
@@ -255,7 +272,7 @@ h2 {
     margin-top: auto;
   }
 
-  .hero > :last-child {
+  .hero__text > :last-child {
     margin-bottom: auto;
   }
 }
@@ -313,11 +330,12 @@ h2 {
   font-size: 1.2rem;
 }
 
-/* Above the glow of the countdown */
+/* Each line has its own glow. They all share one layer, below all the text */
+.hero h1,
 .hero time,
-.city {
+.city,
+.countdown {
   position: relative;
-  z-index: 1;
 }
 
 .countdown {

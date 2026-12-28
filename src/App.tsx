@@ -68,14 +68,16 @@ function App() {
       <main>
         <header className="hero">
           <img className="hero-photo" src={pareja} width="1024" height="1536" alt="" />
-          <h1>{names}</h1>
-          <img className="rings" src={anillos} width="540" height="240" alt="" />
-          <time dateTime={isoDate}>
-            {weekday} {date}
-          </time>
-          <p className="city">{city}</p>
-          {/* +01:00 is winter time in Spain */}
-          <Countdown to={`${isoDate}T${ceremony.time}:00+01:00`} />
+          <div className="hero__text">
+            <h1>{names}</h1>
+            <img className="rings" src={anillos} width="540" height="240" alt="" />
+            <time dateTime={isoDate}>
+              {weekday} {date}
+            </time>
+            <p className="city">{city}</p>
+            {/* +01:00 is winter time in Spain */}
+            <Countdown to={`${isoDate}T${ceremony.time}:00+01:00`} />
+          </div>
         </header>
 
         {venues.map(({ place, time, image }) => (
